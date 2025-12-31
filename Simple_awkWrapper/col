@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+# Author: Lohith Srikar (Zéndex|Pegw0in)
+# Date: 30-12-2025 
+# Description: provides a simple interface for awk column extraction 
+
+awk -v col="$1" '{print $col}' < "$2"

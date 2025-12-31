@@ -1,0 +1,8 @@
+#!/use/bin/env bash
+
+# find . -print0 | xargs -0 ls -lhS | awk '{ print $5 }' | awk '/^([0-9]*\.)?[0-9]+M$/{ print $0 }' | awk -F M '{ print $1 }'
+# above is the original command i designed.
+
+# i will be expecting a user input , most a directory or a file with correct path supposedly.
+
+

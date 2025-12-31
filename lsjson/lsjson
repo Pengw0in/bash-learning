@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Author: Lohith Srikar(Zéndex|Pengw0in)
+# Date: 30-12-2025
+# Description: Coverts raw data to JSON Format
+
+printf "$*" |
+awk '{
+	gsub("\047","\x1f")
+	printf "{"
+	for(i = 1; i <= NF; i++){
+		split($i, a, "=")
+		printf "\"%s\":\"%s\"%s", a[1], a[2], (i < NF ? ", " : "") 
+	}
+	printf "}\n"
+	}'  
+# sed -e "s/\'/\x1f/g" -e "s/=/:/g"

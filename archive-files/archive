@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+# Author: Lohith Srikar(Zéndex|Pengw0in)
+# Date: 31-12-2025
+# Description: when invoked with right arguments, this script will move files size greater than certain size into user-defined archive directory.
+
+# find . -print0 | xargs -0 ls -l | awk '{ if (( $5 >= 52428800 )) {system("mv -- \"" $9 "\" /Users/lohithsrikar/Desktop/archive")} }'
+# '--' notation means treat everything afterthis as positional argument.
+# and filesnames are quoted due to potential risk of command injection.
+
+source ./archive.conf
+
+C_DIR=${CURRENT_DIR}
+# A_DIR=${ARCHIVE_DIR}
+
+
+find $C_DIR -print0 | xargs -0 ls -l | 
+	awk -v F_SIZE=$FILE_SIZE -v A_DIR=$ARCHIVE_DIR  '{
+		if (( $5 >= F_SIZE )) 
+			{ system( "mv -- \"" $9\"" "\"A_DIR\") }
+		}'
+
